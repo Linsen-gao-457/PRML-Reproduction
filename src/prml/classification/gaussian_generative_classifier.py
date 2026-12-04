@@ -110,7 +110,12 @@ class GaussianGenerativeClassifier:
             )
         if not np.isfinite(X).all():
             raise ValueError("X must contain only finite values.")
-        scores = X @ self.coef_.T + self.intercept_
+        # Apple's Accelerate BLAS can raise spurious floating-point warnings in
+        # matmul even when the result is finite, so check the result instead.
+        with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+            scores = X @ self.coef_.T + self.intercept_
+        if not np.isfinite(scores).all():
+            raise FloatingPointError("Non-finite class scores in predict_proba.")
         # make the softmax to be stable
         scores -= np.max(scores, axis=1, keepdims=True)
         exp_scores = np.exp(scores)
