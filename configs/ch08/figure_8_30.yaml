@@ -1,0 +1,42 @@
+# Image de-noising with an Ising MRF (Section 8.3.3, Figure 8.30).
+image:
+  # A binary "Bayes' Theorem" image rendered with Matplotlib.
+  width: 400
+  height: 300
+  dpi: 100
+  lines: ["Bayes'", "Theorem"]
+  line_heights: [0.67, 0.31]
+  font_size: 46
+  box_line_width: 9
+  text_weight: bold
+  text_style: italic
+
+noise:
+  # Exactly this fraction of pixels is flipped, chosen without replacement.
+  flip_fraction: 0.10
+  seed: 0
+
+# Ising energy of equation 8.42, shared by all three restoration methods.
+# Alternatively give agreement probabilities, as in a factor-graph formulation:
+#   model: {neighbor_agreement: 0.9, observation_agreement: 0.9}
+# which corresponds to h = 0, beta = eta = log(0.9 / 0.1) / 2 = 1.10.
+model:
+  h: 0.0
+  beta: 1.0
+  eta: 2.1
+
+icm:
+  max_sweeps: 20
+
+loopy_bp:
+  max_iterations: 100
+  damping: 0.5
+  tol: 1.0e-6
+
+plot:
+  figure_size: [15, 8]
+  marginal_cmap: coolwarm
+  background_color: "#f6d27a"
+  ink_color: "#0000ff"
+
+output: outputs/figures/ch08/figure_8_30.png

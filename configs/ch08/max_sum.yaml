@@ -1,0 +1,19 @@
+# Max-sum finds the most probable joint state (Section 8.4.5).
+two_variable_table:
+  # p(x, y) indexed [x][y]; the maximizers of the marginals are not the joint maximizer.
+  - [0.3, 0.3]
+  - [0.4, 0.0]
+
+chain:
+  n_nodes: 15
+  n_states: 4
+  seed: 7
+  coupling: 1.2
+
+plot:
+  figure_size: [14, 4.5]
+  cmap: Blues
+  map_color: "#c44e52"
+  marginal_color: "#f0a020"
+
+output: outputs/figures/ch08/max_sum.png

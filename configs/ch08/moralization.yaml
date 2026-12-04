@@ -1,0 +1,22 @@
+# Moralization (Section 8.3.4): marry co-parents, then drop arrow directions.
+graph:
+  parents:
+    x1: []
+    x2: []
+    x3: []
+    x4: [x1, x2, x3]
+    x5: [x4]
+    x6: [x4, x5]
+  positions:
+    x1: [0.0, 2.0]
+    x2: [1.0, 2.4]
+    x3: [2.0, 2.0]
+    x4: [1.0, 1.0]
+    x5: [0.2, 0.0]
+    x6: [1.8, 0.0]
+
+plot:
+  figure_size: [10, 4.5]
+  married_color: "#c44e52"
+
+output: outputs/figures/ch08/moralization.png

@@ -1,0 +1,18 @@
+# Three-node linear-Gaussian network x1 -> x2 -> x3 with x1 -> x3 (Section 8.1.4).
+network:
+  x1: {bias: 1.0, variance: 1.0}
+  x2: {bias: -0.5, variance: 0.25, parents: {x1: 0.8}}
+  x3: {bias: 0.5, variance: 0.3, parents: {x1: -0.6, x2: 1.2}}
+
+sampling:
+  seed: 0
+  n_samples: 2000
+
+plot:
+  figure_size: [14, 4.5]
+  pairs: [[x1, x2], [x2, x3], [x1, x3]]
+  sigma_levels: [1, 2]
+  marker_size: 4
+  sample_alpha: 0.25
+
+output: outputs/figures/ch08/linear_gaussian.png

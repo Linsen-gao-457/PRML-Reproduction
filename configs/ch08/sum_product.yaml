@@ -1,0 +1,20 @@
+# Sum-product on the tree factor graph of Figure 8.51 (Section 8.4.4):
+# fa(x1, x2), fb(x2, x3), fc(x2, x4).
+graph:
+  cardinalities: {x1: 2, x2: 3, x3: 2, x4: 3}
+  factors:
+    fa: [x1, x2]
+    fb: [x2, x3]
+    fc: [x2, x4]
+  seed: 4
+
+evidence: {x3: 1}
+
+plot:
+  figure_size: [15, 4.5]
+  variable_positions: {x1: [0.0, 1.0], x2: [2.0, 1.0], x3: [4.0, 1.0], x4: [2.0, -0.6]}
+  factor_positions: {fa: [1.0, 1.0], fb: [3.0, 1.0], fc: [2.0, 0.2]}
+  sum_product_color: "#4c72b0"
+  brute_force_color: "#dd8452"
+
+output: outputs/figures/ch08/sum_product.png

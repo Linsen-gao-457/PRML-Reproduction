@@ -1,0 +1,18 @@
+# Exact marginals on a chain by forward/backward messages (Section 8.4.1).
+chain:
+  n_nodes: 12
+  n_states: 4
+  seed: 1
+  # Potentials are exp(coupling * noise) with standard normal noise.
+  coupling: 1.5
+
+timing:
+  n_states: 3
+  n_nodes: [2, 4, 6, 8, 10, 11, 12, 13]
+  repeats: 3
+
+plot:
+  figure_size: [13, 4.5]
+  cmap: viridis
+
+output: outputs/figures/ch08/chain_message_passing.png

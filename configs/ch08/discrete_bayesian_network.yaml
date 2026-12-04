@@ -1,0 +1,25 @@
+# Fuel-gauge example of Section 8.2.1. State 1 means charged / full / reads full.
+network:
+  cardinalities: {B: 2, F: 2, G: 2}
+  parents: {B: [], F: [], G: [B, F]}
+  cpts:
+    B: [0.1, 0.9]
+    F: [0.1, 0.9]
+    # G[b][f] = [p(G=0 | b, f), p(G=1 | b, f)]
+    G:
+      - [[0.9, 0.1], [0.8, 0.2]]
+      - [[0.8, 0.2], [0.2, 0.8]]
+
+sampling:
+  seed: 0
+  n_samples: 100000
+  # Sample counts at which the running rejection-sampling estimate is shown.
+  checkpoints: [100, 300, 1000, 3000, 10000, 30000, 100000]
+
+plot:
+  figure_size: [14, 4.2]
+  positions: {B: [0.0, 1.0], F: [2.0, 1.0], G: [1.0, 0.0]}
+  exact_color: "#4c72b0"
+  sampled_color: "#dd8452"
+
+output: outputs/figures/ch08/discrete_bayesian_network.png

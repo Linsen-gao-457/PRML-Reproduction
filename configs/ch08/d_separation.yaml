@@ -1,0 +1,22 @@
+# Example graph of Section 8.2.2: a -> e <- f, e -> c, f -> b.
+graph:
+  parents: {a: [], f: [], e: [a, f], c: [e], b: [f]}
+  positions:
+    a: [0.0, 2.0]
+    f: [2.0, 2.0]
+    e: [1.0, 1.0]
+    b: [2.0, 0.0]
+    c: [1.0, 0.0]
+
+# Each query asks whether A is independent of B given C.
+queries:
+  - {A: [a], B: [b], C: [c]}
+  - {A: [a], B: [b], C: [f]}
+  - {A: [a], B: [f], C: []}
+  - {A: [a], B: [f], C: [c]}
+
+plot:
+  figure_size: [13, 4]
+  reachable_color: "#f4c27a"
+
+output: outputs/figures/ch08/d_separation.png
