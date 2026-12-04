@@ -34,6 +34,7 @@ python -m chapters.ch01 all
 python -m chapters.ch02 all
 python -m chapters.ch03 all
 python -m chapters.ch04 all
+python -m chapters.ch08 all
 ```
 
 ## Layout
