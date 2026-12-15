@@ -46,10 +46,7 @@ class UndirectedGraph:
         """Edges as ``(u, v)`` pairs with ``u`` before ``v`` in node order."""
         index = {node: i for i, node in enumerate(self.nodes)}
         return tuple(
-            (u, v)
-            for u in self.nodes
-            for v in self.neighbors(u)
-            if index[u] < index[v]
+            (u, v) for u in self.nodes for v in self.neighbors(u) if index[u] < index[v]
         )
 
 

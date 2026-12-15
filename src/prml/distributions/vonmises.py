@@ -182,6 +182,7 @@ class VonMises(RandonVariable):
         float
             Maximum-likelihood concentration estimate.
         """
+
         def equation(concentration):
             """Evaluate the scalar concentration root equation.
 

@@ -98,7 +98,12 @@ class DiscreteBayesianNetwork:
         """Return ``p(x)`` for a complete assignment ``{node: state}``."""
         states = [assignment[node] for node in self.nodes]
         return float(
-            np.prod([self._row(node, states)[states[self._index[node]]] for node in self.nodes])
+            np.prod(
+                [
+                    self._row(node, states)[states[self._index[node]]]
+                    for node in self.nodes
+                ]
+            )
         )
 
     def joint_table(self):
@@ -106,7 +111,9 @@ class DiscreteBayesianNetwork:
         n = len(self.nodes)
         joint = np.ones([self.cardinalities[node] for node in self.nodes])
         for node in self.nodes:
-            axes = [self._index[p] for p in self.graph.parents(node)] + [self._index[node]]
+            axes = [self._index[p] for p in self.graph.parents(node)] + [
+                self._index[node]
+            ]
             joint = joint * _expand(self.cpts[node], axes, n)
         return joint
 

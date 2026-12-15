@@ -19,9 +19,31 @@ dependencies = [
 test = [
     "pytest>=8.4.2,<9",
 ]
+dev = [
+    "pre-commit>=4.3,<5",
+    # Keep in sync with the ruff-pre-commit rev in .pre-commit-config.yaml.
+    "ruff==0.17.7",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes: unused imports, undefined names, ...
+    "I",   # isort: import order
+    "B",   # flake8-bugbear: likely bugs
+    "UP",  # pyupgrade: modern syntax for the target Python version
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["prml", "chapters"]

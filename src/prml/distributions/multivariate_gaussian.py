@@ -95,9 +95,9 @@ class MultivariateGaussian(RandonVariable):
             np.linalg.cholesky(value)
         except np.linalg.LinAlgError as exc:
             raise ValueError("cov must be positive definite") from exc
-        I = np.eye(value.shape[0])
+        identity = np.eye(value.shape[0])
         self.parameters["cov"] = value
-        self.parameters["inv_cov"] = np.linalg.solve(value, I)
+        self.parameters["inv_cov"] = np.linalg.solve(value, identity)
 
     @property
     def inv_cov(self):

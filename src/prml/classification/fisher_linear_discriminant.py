@@ -2,7 +2,9 @@ import numpy as np
 
 
 class FisherLinearDiscriminant:
-    """a discriminant method to find a one-dimensional projection for two-class separation
+    """A discriminant method to find a one-dimensional projection for two-class
+    separation.
+
     Parameters
     ----------
     regularization : float, default=1e-8

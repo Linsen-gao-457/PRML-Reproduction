@@ -26,17 +26,23 @@ def create_figure(graph, config):
     moral = graph.moralize()
     married = {frozenset(edge) for edge in graph.married_pairs()}
 
-    figure, (left, right) = plt.subplots(1, 2, figsize=plot["figure_size"],
-                                         layout="constrained")
+    figure, (left, right) = plt.subplots(
+        1, 2, figsize=plot["figure_size"], layout="constrained"
+    )
     draw_dag(left, graph, positions, labels={n: label(n) for n in graph.nodes})
     left.set_title("Directed graph")
 
     for u, v in moral.edges:
         is_married = frozenset((u, v)) in married
-        draw_edge(right, positions[u], positions[v], directed=False,
-                  color=plot["married_color"] if is_married else "black",
-                  linestyle="--" if is_married else "-",
-                  linewidth=2.0 if is_married else 1.5)
+        draw_edge(
+            right,
+            positions[u],
+            positions[v],
+            directed=False,
+            color=plot["married_color"] if is_married else "black",
+            linestyle="--" if is_married else "-",
+            linewidth=2.0 if is_married else 1.5,
+        )
     for node in moral.nodes:
         draw_node(right, positions[node], label(node))
     finish_axis(right, positions.values())

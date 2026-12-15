@@ -5,6 +5,7 @@ from .ridge_regression import RidgeRegression
 from .sequential_linear_regression import SequentialLinearRegression
 
 __all__ = [
+    "BayesianLinearRegression",
     "LinearRegression",
     "RidgeRegression",
     "SequentialLinearRegression",

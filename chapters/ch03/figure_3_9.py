@@ -131,14 +131,6 @@ def create_figure(config, rng):
             basis=basis,
             target=target,
         )
-    for sample_size, (basis, target) in enumerate(
-        zip(train_matrix, t_train),
-        start=1,
-    ):
-        model.update(
-            basis=basis,
-            target=target,
-        )
 
         if sample_size not in axes_by_sample_size:
             continue

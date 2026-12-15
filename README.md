@@ -23,6 +23,33 @@ python -m pip install --upgrade pip
 python -m pip install -e '.[test]' -c requirements.lock.txt
 ```
 
+## Development
+
+Install the development tools and the Git hook once:
+
+```bash
+python -m pip install -e '.[test,dev]'
+pre-commit install
+```
+
+After that, every `git commit` runs these checks on the staged files:
+
+- [Ruff](https://docs.astral.sh/ruff/) lints the code (errors, likely bugs,
+  import order, outdated syntax) and formats it. Its settings are under
+  `[tool.ruff]` in `pyproject.toml`.
+- Basic file checks: trailing whitespace, final newlines, valid YAML and TOML,
+  large files, merge-conflict markers, and leftover debugger calls.
+
+If a hook fixes a file, the commit stops so you can review the change; stage
+the file and commit again. To check the whole repository at any time:
+
+```bash
+pre-commit run --all-files
+```
+
+The Ruff version is pinned in two places, `pyproject.toml` and
+`.pre-commit-config.yaml`; update both together.
+
 ## Reproduce a figure
 
 Run figure scripts from the repository root. Configuration lives in the matching

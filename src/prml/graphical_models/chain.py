@@ -22,10 +22,14 @@ class ChainMRF:
             raise ValueError("A chain needs at least two nodes (one potential).")
         for n, p in enumerate(self.potentials):
             if p.ndim != 2 or (p < 0).any() or not np.isfinite(p).all():
-                raise ValueError(f"Potential {n} must be a finite, non-negative matrix.")
+                raise ValueError(
+                    f"Potential {n} must be a finite, non-negative matrix."
+                )
             if n and p.shape[0] != self.potentials[n - 1].shape[1]:
                 raise ValueError(f"Potentials {n - 1} and {n} disagree on a node size.")
-        self.cardinalities = [self.potentials[0].shape[0]] + [p.shape[1] for p in self.potentials]
+        self.cardinalities = [self.potentials[0].shape[0]] + [
+            p.shape[1] for p in self.potentials
+        ]
         self.n_nodes = len(self.cardinalities)
         if unary is None:
             self.unary = [np.ones(k) for k in self.cardinalities]
@@ -87,5 +91,7 @@ class ChainMRF:
         """Normalized joint distribution by brute force (``K^N`` entries)."""
         joint = self.unary[0]
         for psi, u in zip(self.potentials, self.unary[1:]):
-            joint = joint[..., None] * psi.reshape((1,) * (joint.ndim - 1) + psi.shape) * u
+            joint = (
+                joint[..., None] * psi.reshape((1,) * (joint.ndim - 1) + psi.shape) * u
+            )
         return joint / joint.sum()

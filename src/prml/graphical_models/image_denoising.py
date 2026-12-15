@@ -44,8 +44,10 @@ class IsingDenoiser:
         observation_agreement : float, default=0.9
             Probability weight ``b`` that a clean pixel and its observation agree.
         """
-        for name, p in (("neighbor_agreement", neighbor_agreement),
-                        ("observation_agreement", observation_agreement)):
+        for name, p in (
+            ("neighbor_agreement", neighbor_agreement),
+            ("observation_agreement", observation_agreement),
+        ):
             if not 0.5 <= p < 1:
                 raise ValueError(f"{name} must be in [0.5, 1).")
         return cls(
@@ -169,7 +171,8 @@ class IsingDenoiser:
             return np.arctanh(coupling * np.tanh(cavity))
 
         n_iterations = 0
-        for n_iterations in range(1, max_iterations + 1):
+        while n_iterations < max_iterations:
+            n_iterations += 1
             total = theta + above + below + left + right
             new_above, new_below = np.zeros(y.shape), np.zeros(y.shape)
             new_left, new_right = np.zeros(y.shape), np.zeros(y.shape)
@@ -181,8 +184,12 @@ class IsingDenoiser:
 
             change = 0.0
             updated = []
-            for old, new in ((above, new_above), (below, new_below),
-                             (left, new_left), (right, new_right)):
+            for old, new in (
+                (above, new_above),
+                (below, new_below),
+                (left, new_left),
+                (right, new_right),
+            ):
                 new = damping * old + (1 - damping) * new
                 change = max(change, float(np.max(np.abs(new - old))))
                 updated.append(new)
@@ -228,7 +235,9 @@ class IsingDenoiser:
         cost_plus = (self.h - self.eta * y).ravel()
         cost_minus = -cost_plus
         offset = np.minimum(cost_plus, cost_minus)
-        to_int = lambda value: np.rint(np.asarray(value) * scale).astype(np.int64)
+
+        def to_int(value):
+            return np.rint(np.asarray(value) * scale).astype(np.int64)
 
         tails = [np.full(n, source), pixel.ravel()]
         heads = [pixel.ravel(), np.full(n, sink)]

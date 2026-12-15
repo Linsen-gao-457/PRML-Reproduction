@@ -63,7 +63,11 @@ def test_rejects_loops():
     table = np.ones((2, 2))
     graph = FactorGraph(
         cards,
-        [Factor(("a", "b"), table), Factor(("b", "c"), table), Factor(("c", "a"), table)],
+        [
+            Factor(("a", "b"), table),
+            Factor(("b", "c"), table),
+            Factor(("c", "a"), table),
+        ],
     )
     assert not graph.is_tree()
     with pytest.raises(ValueError, match="loop"):
@@ -83,7 +87,9 @@ def test_factor_graph_from_bayesian_network_has_same_joint():
     graph = network.to_factor_graph()
     assert graph.is_tree()
     np.testing.assert_allclose(graph.joint_table(), network.joint_table())
-    np.testing.assert_allclose(graph.sum_product({"c": 1})["b"], network.query("b", {"c": 1}))
+    np.testing.assert_allclose(
+        graph.sum_product({"c": 1})["b"], network.query("b", {"c": 1})
+    )
 
 
 def test_factor_graph_from_markov_random_field():
@@ -110,13 +116,17 @@ def test_chain_message_passing_matches_brute_force():
 
     unnormalized = unary[0]
     for psi, u in zip(potentials, unary[1:]):
-        unnormalized = unnormalized[..., None] * psi.reshape((1,) * (unnormalized.ndim - 1) + psi.shape) * u
+        unnormalized = (
+            unnormalized[..., None]
+            * psi.reshape((1,) * (unnormalized.ndim - 1) + psi.shape)
+            * u
+        )
     assert chain.log_partition == pytest.approx(np.log(unnormalized.sum()))
 
 
 def brute_force_ising_minimum(model, y):
     best, best_energy = None, np.inf
-    for code in range(2 ** y.size):
+    for code in range(2**y.size):
         bits = (code >> np.arange(y.size)) & 1
         x = (2 * bits - 1).reshape(y.shape)
         energy = model.energy(x, y)
@@ -147,7 +157,7 @@ def exact_ising_marginals(model, y):
     """p(x_i = +1 | y) by enumerating every configuration of a small image."""
     p_plus = np.zeros(y.shape)
     total = 0.0
-    for code in range(2 ** y.size):
+    for code in range(2**y.size):
         x = (2 * ((code >> np.arange(y.size)) & 1) - 1).reshape(y.shape)
         weight = np.exp(-model.energy(x, y))
         total += weight

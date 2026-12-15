@@ -11,9 +11,7 @@ def von_mises_pdf(theta, mean_direction, concentration):
     """Evaluate the von Mises density using a stable normalization."""
     log_i0 = np.log(i0e(concentration)) + concentration
     log_density = (
-        concentration * np.cos(theta - mean_direction)
-        - np.log(2.0 * np.pi)
-        - log_i0
+        concentration * np.cos(theta - mean_direction) - np.log(2.0 * np.pi) - log_i0
     )
     return np.exp(log_density)
 

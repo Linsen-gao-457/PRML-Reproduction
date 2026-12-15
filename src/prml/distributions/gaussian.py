@@ -32,7 +32,7 @@ class Gaussian(RandonVariable):
     @mean.setter
     def mean(self, value):
         """Set the Gaussian mean."""
-        if value == None:
+        if value is None:
             self.parameters["mean"] = None
             return
         if not np.isscalar(value):
@@ -49,7 +49,7 @@ class Gaussian(RandonVariable):
     @standard_deviation.setter
     def standard_deviation(self, value):
         """Set the positive Gaussian standard deviation."""
-        if value == None:
+        if value is None:
             self.parameters["standard_deviation"] = None
             return
         if not np.isscalar(value):
@@ -73,7 +73,7 @@ class Gaussian(RandonVariable):
         numpy.ndarray
             Density at each point.
         """
-        if self.mean == None or self.standard_deviation == None:
+        if self.mean is None or self.standard_deviation is None:
             raise RuntimeError("gaussian parameters are unknow; call fit first")
         normalization = 1 / (np.sqrt(2 * np.pi * self.standard_deviation**2))
         exponent = np.exp(-1 / (2 * self.standard_deviation**2) * (x - self.mean) ** 2)
@@ -82,7 +82,7 @@ class Gaussian(RandonVariable):
 
     def _draw(self, sample_size, rng):
         """Draw Gaussian samples."""
-        if self.mean == None or self.standard_deviation == None:
+        if self.mean is None or self.standard_deviation is None:
             raise RuntimeError("gaussian parameters are unknow; call fit first")
         return rng.normal(self.mean, self.standard_deviation, sample_size)
 

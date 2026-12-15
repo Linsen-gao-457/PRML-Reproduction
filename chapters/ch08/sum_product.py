@@ -34,12 +34,19 @@ def draw_factor_graph(axis, graph, plot, observed):
     variables, factors = plot["variable_positions"], plot["factor_positions"]
     for factor in graph.factors:
         for variable in factor.variables:
-            draw_edge(axis, factors[factor.name], variables[variable],
-                      directed=False, start_gap=0.0)
+            draw_edge(
+                axis,
+                factors[factor.name],
+                variables[variable],
+                directed=False,
+                start_gap=0.0,
+            )
     for factor in graph.factors:
         draw_factor(axis, factors[factor.name], f"$f_{factor.name[1]}$")
     for variable in graph.variables:
-        draw_node(axis, variables[variable], label(variable), shaded=variable in observed)
+        draw_node(
+            axis, variables[variable], label(variable), shaded=variable in observed
+        )
     finish_axis(axis, list(variables.values()) + list(factors.values()))
 
 
@@ -50,26 +57,41 @@ def compare_bars(axis, graph, evidence, plot):
     for variable in graph.variables:
         k = graph.cardinalities[variable]
         positions = x + np.arange(k)
-        axis.bar(positions - 0.2, sum_product[variable], 0.4,
-                 color=plot["sum_product_color"],
-                 label="Sum-product" if x == 0 else None)
-        axis.bar(positions + 0.2, brute_force[variable], 0.4,
-                 color=plot["brute_force_color"],
-                 label="Brute force" if x == 0 else None)
+        axis.bar(
+            positions - 0.2,
+            sum_product[variable],
+            0.4,
+            color=plot["sum_product_color"],
+            label="Sum-product" if x == 0 else None,
+        )
+        axis.bar(
+            positions + 0.2,
+            brute_force[variable],
+            0.4,
+            color=plot["brute_force_color"],
+            label="Brute force" if x == 0 else None,
+        )
         ticks += list(positions)
         tick_labels += [f"{label(variable)}={s}" for s in range(k)]
         x += k + 1
     axis.set_xticks(ticks, tick_labels, rotation=60, fontsize=8)
     axis.set(ylim=(0, 1), ylabel="Marginal probability")
-    error = max(np.max(np.abs(sum_product[v] - brute_force[v])) for v in graph.variables)
+    error = max(
+        np.max(np.abs(sum_product[v] - brute_force[v])) for v in graph.variables
+    )
     return error
 
 
 def create_figure(graph, config):
     plot = config["plot"]
     evidence = config["evidence"]
-    figure, axes = plt.subplots(1, 3, figsize=plot["figure_size"], layout="constrained",
-                                gridspec_kw={"width_ratios": [0.9, 1.2, 1.2]})
+    figure, axes = plt.subplots(
+        1,
+        3,
+        figsize=plot["figure_size"],
+        layout="constrained",
+        gridspec_kw={"width_ratios": [0.9, 1.2, 1.2]},
+    )
     draw_factor_graph(axes[0], graph, plot, observed=set(evidence))
     axes[0].set_title("Tree factor graph (Figure 8.51)")
 

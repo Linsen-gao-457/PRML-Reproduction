@@ -231,7 +231,9 @@ class FactorGraph:
             if ("f", f) == target:
                 continue
             incoming_message = incoming[(("f", f), ("v", variable))]
-            message = message + incoming_message if log_space else message * incoming_message
+            message = (
+                message + incoming_message if log_space else message * incoming_message
+            )
         return message
 
     @staticmethod
