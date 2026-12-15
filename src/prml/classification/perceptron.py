@@ -1,3 +1,5 @@
+"""The perceptron learning algorithm (PRML Section 4.1.7)."""
+
 import numpy as np
 
 
@@ -142,6 +144,18 @@ class PerceptronClassifier:
         return np.column_stack(np.ones(features.shape[0]), features)
 
     def decision_function(self, features):
+        """Return the signed score ``w^T phi(x)`` of every input.
+
+        Parameters
+        ----------
+        features : array_like of shape (n_samples, n_features)
+            Inputs to score.
+
+        Returns
+        -------
+        ndarray of shape (n_samples,)
+            Positive scores favour ``classes_[1]``, negative ``classes_[0]``.
+        """
         features = self._validate_prediction_data(features)
         design_matrix = self._create_design_matrix(features)
         return design_matrix @ self._weights

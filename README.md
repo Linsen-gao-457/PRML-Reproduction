@@ -37,6 +37,12 @@ After that, every `git commit` runs these checks on the staged files:
 - [Ruff](https://docs.astral.sh/ruff/) lints the code (errors, likely bugs,
   import order, outdated syntax) and formats it. Its settings are under
   `[tool.ruff]` in `pyproject.toml`.
+- [interrogate](https://interrogate.readthedocs.io/) requires a docstring on
+  every public module, class, function and method in `src/prml/`. Private
+  helpers (`_name`), `__init__` and other dunder methods are exempt; constructor
+  parameters belong in the class docstring. It runs only when a file under
+  `src/prml/` is staged, and lists any missing docstrings by name and line. Its
+  settings are under `[tool.interrogate]` in `pyproject.toml`.
 - Basic file checks: trailing whitespace, final newlines, valid YAML and TOML,
   large files, merge-conflict markers, and leftover debugger calls.
 
@@ -47,8 +53,14 @@ the file and commit again. To check the whole repository at any time:
 pre-commit run --all-files
 ```
 
-The Ruff version is pinned in two places, `pyproject.toml` and
-`.pre-commit-config.yaml`; update both together.
+To see docstring coverage file by file:
+
+```bash
+interrogate -v src/prml
+```
+
+The Ruff and interrogate versions are pinned in two places, `pyproject.toml`
+and `.pre-commit-config.yaml`; update both together.
 
 ## Reproduce a figure
 
