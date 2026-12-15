@@ -62,6 +62,27 @@ interrogate -v src/prml
 The Ruff and interrogate versions are pinned in two places, `pyproject.toml`
 and `.pre-commit-config.yaml`; update both together.
 
+### Continuous integration
+
+GitHub Actions runs `.github/workflows/ci.yml` on every pull request and on
+every push to `main`. Results appear on the pull request and in the
+repository's **Actions** tab.
+
+| Job                       | What it runs                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| `pre-commit`              | `pre-commit run --all-files`, the same hooks as the local Git hook                               |
+| `test (3.9, locked)`      | Tests and every chapter's figure scripts with the exact versions in `requirements.lock.txt`      |
+| `test (3.12, latest)`     | The same, with the newest dependency versions `pyproject.toml` allows, to catch breaking changes |
+
+To reproduce a failing job locally, run the same commands from the repository
+root:
+
+```bash
+pre-commit run --all-files
+python -m pytest
+python -m chapters.ch08 all
+```
+
 ## Reproduce a figure
 
 Run figure scripts from the repository root. Configuration lives in the matching
