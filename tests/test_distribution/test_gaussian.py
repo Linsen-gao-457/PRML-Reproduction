@@ -101,7 +101,7 @@ def test_pdf_integrates_to_one():
     )
     density = gaussian.pdf(x)
 
-    area = np.trapz(density, x)
+    area = np.trapezoid(density, x)
 
     assert area == pytest.approx(1.0, abs=1e-6)
 

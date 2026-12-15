@@ -1,7 +1,30 @@
+"""Least-squares classification with one-hot targets (PRML Section 4.1.3)."""
+
 import numpy as np
 
 
 class LeastSquaresClassifier:
+    """Multiclass linear classifier fitted by least squares.
+
+    Targets are encoded one-hot and a linear model is fitted to them by
+    minimizing the sum-of-squares error (equation 4.15). A new input is
+    assigned to the class with the largest score.
+
+    Parameters
+    ----------
+    fit_intercept : bool, default=True
+        Whether to learn a bias term for every class.
+
+    Attributes
+    ----------
+    classes_ : ndarray of shape (n_classes,)
+        Class labels in score-column order.
+    coef_ : ndarray of shape (n_classes, n_features)
+        Weights for each class.
+    intercept_ : ndarray of shape (n_classes,)
+        Bias for each class (zeros when ``fit_intercept`` is False).
+    """
+
     def __init__(self, fit_intercept=True):
         self.fit_intercept = fit_intercept
         self.intercept_ = None
@@ -11,6 +34,20 @@ class LeastSquaresClassifier:
         self.n_features = None
 
     def fit(self, features, targets):
+        """Fit the weights by least squares.
+
+        Parameters
+        ----------
+        features : array_like of shape (n_samples, n_features)
+            Training inputs.
+        targets : array_like of shape (n_samples,)
+            Class labels; at least two distinct classes are required.
+
+        Returns
+        -------
+        LeastSquaresClassifier
+            Fitted classifier.
+        """
         features, targets = self._validate_training_data(features, targets)
         self.classes_, indices = np.unique(targets, return_inverse=True)
         if self.classes_.size < 2:
@@ -33,12 +70,36 @@ class LeastSquaresClassifier:
         return self
 
     def predict(self, features):
+        """Predict the class with the largest score.
+
+        Parameters
+        ----------
+        features : array_like of shape (n_samples, n_features)
+            Inputs to classify.
+
+        Returns
+        -------
+        ndarray of shape (n_samples,)
+            Predicted class labels.
+        """
         features = self._validate_prediction_data(features)
         scores = self.decision_function(features)
         indices = np.argmax(scores, axis=1)
         return self.classes_[indices]
 
     def decision_function(self, features):
+        """Return the linear score of every class.
+
+        Parameters
+        ----------
+        features : ndarray of shape (n_samples, n_features)
+            Validated inputs.
+
+        Returns
+        -------
+        ndarray of shape (n_samples, n_classes)
+            Scores in ``classes_`` order.
+        """
         design_matrix = self._create_design_matrix(features)
         return np.dot(design_matrix, self._weights)
 

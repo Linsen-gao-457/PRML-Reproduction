@@ -23,6 +23,8 @@ dev = [
     "pre-commit>=4.3,<5",
     # Keep in sync with the ruff-pre-commit rev in .pre-commit-config.yaml.
     "ruff==0.17.7",
+    # Keep in sync with the interrogate rev in .pre-commit-config.yaml.
+    "interrogate==1.7.0",
 ]
 
 [tool.setuptools.packages.find]
@@ -47,3 +49,18 @@ select = [
 
 [tool.ruff.lint.isort]
 known-first-party = ["prml", "chapters"]
+
+[tool.interrogate]
+# Docstring coverage for the reusable library in src/prml (see the pre-commit hook).
+fail-under = 100
+# Public classes, functions, methods and modules need a docstring.
+ignore-module = false
+# Implementation details are exempt: their names describe them, and parameters
+# of __init__ are documented in the class docstring (numpy style).
+ignore-private = true
+ignore-semiprivate = true
+ignore-init-method = true
+ignore-init-module = true
+ignore-magic = true
+ignore-nested-functions = true
+ignore-setters = true

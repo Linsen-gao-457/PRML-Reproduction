@@ -249,6 +249,20 @@ class BayesianLinearRegression:
         )
 
     def predictive_distribution(self, design_matrix):
+        """Mean and variance of the predictive distribution (equation 3.58).
+
+        Parameters
+        ----------
+        design_matrix : array_like of shape (n_samples, n_features)
+            Basis-function values at the inputs to predict.
+
+        Returns
+        -------
+        mean : ndarray of shape (n_samples,)
+            Predictive mean ``m_N^T phi(x)``.
+        variance : ndarray of shape (n_samples,)
+            Predictive variance ``1 / beta + phi(x)^T S_N phi(x)`` (eq. 3.59).
+        """
         design_matrix = np.asarray(
             design_matrix,
             dtype=float,

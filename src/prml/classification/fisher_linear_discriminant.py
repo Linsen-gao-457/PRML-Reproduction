@@ -1,3 +1,5 @@
+"""Fisher's linear discriminant for two classes (PRML Section 4.1.4)."""
+
 import numpy as np
 
 

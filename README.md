@@ -37,6 +37,12 @@ After that, every `git commit` runs these checks on the staged files:
 - [Ruff](https://docs.astral.sh/ruff/) lints the code (errors, likely bugs,
   import order, outdated syntax) and formats it. Its settings are under
   `[tool.ruff]` in `pyproject.toml`.
+- [interrogate](https://interrogate.readthedocs.io/) requires a docstring on
+  every public module, class, function and method in `src/prml/`. Private
+  helpers (`_name`), `__init__` and other dunder methods are exempt; constructor
+  parameters belong in the class docstring. It runs only when a file under
+  `src/prml/` is staged, and lists any missing docstrings by name and line. Its
+  settings are under `[tool.interrogate]` in `pyproject.toml`.
 - Basic file checks: trailing whitespace, final newlines, valid YAML and TOML,
   large files, merge-conflict markers, and leftover debugger calls.
 
@@ -47,8 +53,35 @@ the file and commit again. To check the whole repository at any time:
 pre-commit run --all-files
 ```
 
-The Ruff version is pinned in two places, `pyproject.toml` and
-`.pre-commit-config.yaml`; update both together.
+To see docstring coverage file by file:
+
+```bash
+interrogate -v src/prml
+```
+
+The Ruff and interrogate versions are pinned in two places, `pyproject.toml`
+and `.pre-commit-config.yaml`; update both together.
+
+### Continuous integration
+
+GitHub Actions runs `.github/workflows/ci.yml` on every pull request and on
+every push to `main`. Results appear on the pull request and in the
+repository's **Actions** tab.
+
+| Job                       | What it runs                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| `pre-commit`              | `pre-commit run --all-files`, the same hooks as the local Git hook                               |
+| `test (3.9, locked)`      | Tests and every chapter's figure scripts with the exact versions in `requirements.lock.txt`      |
+| `test (3.12, latest)`     | The same, with the newest dependency versions `pyproject.toml` allows, to catch breaking changes |
+
+To reproduce a failing job locally, run the same commands from the repository
+root:
+
+```bash
+pre-commit run --all-files
+python -m pytest
+python -m chapters.ch08 all
+```
 
 ## Reproduce a figure
 

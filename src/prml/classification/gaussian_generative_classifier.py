@@ -1,3 +1,5 @@
+"""Generative classifier with shared-covariance Gaussian classes (PRML 4.2.1)."""
+
 import numpy as np
 
 

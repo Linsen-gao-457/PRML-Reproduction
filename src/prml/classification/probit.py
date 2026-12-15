@@ -1,3 +1,5 @@
+"""Probit activation, the cumulative Gaussian (PRML Section 4.3.5)."""
+
 import numpy as np
 from scipy.special import erf
 

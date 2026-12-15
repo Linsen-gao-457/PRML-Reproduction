@@ -1,3 +1,5 @@
+"""Laplace approximation of a density by a Gaussian (PRML Section 4.4)."""
+
 import numpy as np
 from scipy.linalg import cho_factor, cho_solve
 from scipy.optimize import minimize

@@ -21,3 +21,13 @@ repos:
       - id: ruff-check
         args: ["--fix"]
       - id: ruff-format
+
+  - repo: https://github.com/econchick/interrogate
+    rev: 1.7.0
+    hooks:
+      - id: interrogate
+        # Check the whole library whenever any file in it changes; the rules
+        # are under [tool.interrogate] in pyproject.toml.
+        files: ^src/prml/
+        pass_filenames: false
+        args: ["-vv", "src/prml"]
