@@ -23,14 +23,20 @@ def format_set(nodes):
 def create_figure(graph, config):
     plot = config["plot"]
     queries = config["queries"]
-    figure, axes = plt.subplots(1, len(queries), figsize=plot["figure_size"],
-                                layout="constrained")
+    figure, axes = plt.subplots(
+        1, len(queries), figsize=plot["figure_size"], layout="constrained"
+    )
     for axis, query in zip(axes, queries):
         a, b, c = query["A"], query["B"], query["C"]
         separated = graph.is_d_separated(a, b, given=c)
         reachable = graph.reachable(a, given=c) - set(a)
-        draw_dag(axis, graph, config["graph"]["positions"], observed=set(c),
-                 colors={node: plot["reachable_color"] for node in reachable})
+        draw_dag(
+            axis,
+            graph,
+            config["graph"]["positions"],
+            observed=set(c),
+            colors={node: plot["reachable_color"] for node in reachable},
+        )
         axis.set_title(
             f"Is ${format_set(a)} \\perp {format_set(b)} \\mid {format_set(c)}$?\n"
             + ("Yes: d-separated" if separated else "No: not d-separated"),

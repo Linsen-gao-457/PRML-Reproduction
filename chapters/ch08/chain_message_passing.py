@@ -21,8 +21,10 @@ from prml.utils.random import create_rng
 
 
 def random_chain(n_nodes, n_states, coupling, rng):
-    potentials = [np.exp(coupling * rng.standard_normal((n_states, n_states)))
-                  for _ in range(n_nodes - 1)]
+    potentials = [
+        np.exp(coupling * rng.standard_normal((n_states, n_states)))
+        for _ in range(n_nodes - 1)
+    ]
     return ChainMRF(potentials)
 
 
@@ -46,22 +48,32 @@ def create_figure(chain, timings, config):
     marginals = np.array(chain.marginals())
     error = np.max(np.abs(marginals - np.array(brute_force_marginals(chain))))
 
-    figure, (left, right) = plt.subplots(1, 2, figsize=plot["figure_size"],
-                                         layout="constrained")
-    image = left.imshow(marginals.T, origin="lower", aspect="auto", cmap=plot["cmap"],
-                        vmin=0, vmax=1)
+    figure, (left, right) = plt.subplots(
+        1, 2, figsize=plot["figure_size"], layout="constrained"
+    )
+    image = left.imshow(
+        marginals.T, origin="lower", aspect="auto", cmap=plot["cmap"], vmin=0, vmax=1
+    )
     figure.colorbar(image, ax=left, label="$p(x_n = k)$")
-    left.set(xlabel="Node $n$", ylabel="State $k$",
-             xticks=range(chain.n_nodes), xticklabels=range(1, chain.n_nodes + 1),
-             yticks=range(chain.cardinalities[0]),
-             title=f"Marginals from message passing\n"
-                   f"max |difference| from brute force: {error:.1e}")
+    left.set(
+        xlabel="Node $n$",
+        ylabel="State $k$",
+        xticks=range(chain.n_nodes),
+        xticklabels=range(1, chain.n_nodes + 1),
+        yticks=range(chain.cardinalities[0]),
+        title=f"Marginals from message passing\n"
+        f"max |difference| from brute force: {error:.1e}",
+    )
 
     sizes, message_times, brute_times = map(np.array, zip(*timings))
     right.plot(sizes, brute_times, "o-", label="Sum over the full joint, $O(K^N)$")
     right.plot(sizes, message_times, "s-", label="Message passing, $O(NK^2)$")
-    right.set(yscale="log", xlabel="Chain length $N$", ylabel="Seconds (best of repeats)",
-              title=f"Time for all marginals ($K = {config['timing']['n_states']}$)")
+    right.set(
+        yscale="log",
+        xlabel="Chain length $N$",
+        ylabel="Seconds (best of repeats)",
+        title=f"Time for all marginals ($K = {config['timing']['n_states']}$)",
+    )
     right.legend()
     return figure
 
@@ -75,10 +87,15 @@ def run():
     timing = config["timing"]
     timings = []
     for n_nodes in timing["n_nodes"]:
-        potentials = random_chain(n_nodes, timing["n_states"], spec["coupling"], rng).potentials
-        message_time = best_time(lambda: ChainMRF(potentials).marginals(), timing["repeats"])
-        brute_time = best_time(lambda: brute_force_marginals(ChainMRF(potentials)),
-                               timing["repeats"])
+        potentials = random_chain(
+            n_nodes, timing["n_states"], spec["coupling"], rng
+        ).potentials
+        message_time = best_time(
+            lambda p=potentials: ChainMRF(p).marginals(), timing["repeats"]
+        )
+        brute_time = best_time(
+            lambda p=potentials: brute_force_marginals(ChainMRF(p)), timing["repeats"]
+        )
         timings.append((n_nodes, message_time, brute_time))
 
     figure = create_figure(chain, timings, config)

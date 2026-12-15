@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.special import erf, expit, ndtr
+from scipy.special import erf, expit
 
 from prml.classification import Probit
 from prml.utils.config import load_config

@@ -3,7 +3,9 @@ import numpy as np
 
 class GaussianGenerativeClassifier:
     """
-    Model each conditional class P(x|C) with a multivariate Gaussian distribution and derive posterior distribution
+    Model each conditional class P(x|C) with a multivariate Gaussian distribution
+    and derive the posterior distribution.
+
     Parameters
     ------
     reg : float, default=1e-6

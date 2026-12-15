@@ -34,19 +34,45 @@ def plot_table(axis, table, plot):
     marginals = graph.sum_product()
     marginal_best = (marginals["x"].argmax(), marginals["y"].argmax())
 
-    axis.imshow(table.T, origin="lower", cmap=plot["cmap"], vmin=0, vmax=table.max() * 1.4)
+    axis.imshow(
+        table.T, origin="lower", cmap=plot["cmap"], vmin=0, vmax=table.max() * 1.4
+    )
     for x in range(2):
         for y in range(2):
             axis.text(x, y, f"{table[x, y]:.1f}", ha="center", va="center", fontsize=14)
-    axis.plot(assignment["x"], assignment["y"], "s", ms=60, mfc="none",
-              mec=plot["map_color"], mew=3, label="Max-sum (joint maximum)")
-    axis.plot(*marginal_best, "o", ms=52, mfc="none", mec=plot["marginal_color"],
-              mew=3, label="Maxima of the marginals")
-    axis.set(xticks=[0, 1], yticks=[0, 1], xlabel="$x$", ylabel="$y$",
-             title=f"$p(x, y)$:  $p(x)$ = {np.round(marginals['x'], 2)},  "
-                   f"$p(y)$ = {np.round(marginals['y'], 2)}")
-    axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), fontsize="small",
-                markerscale=0.25)
+    axis.plot(
+        assignment["x"],
+        assignment["y"],
+        "s",
+        ms=60,
+        mfc="none",
+        mec=plot["map_color"],
+        mew=3,
+        label="Max-sum (joint maximum)",
+    )
+    axis.plot(
+        *marginal_best,
+        "o",
+        ms=52,
+        mfc="none",
+        mec=plot["marginal_color"],
+        mew=3,
+        label="Maxima of the marginals",
+    )
+    axis.set(
+        xticks=[0, 1],
+        yticks=[0, 1],
+        xlabel="$x$",
+        ylabel="$y$",
+        title=f"$p(x, y)$:  $p(x)$ = {np.round(marginals['x'], 2)},  "
+        f"$p(y)$ = {np.round(marginals['y'], 2)}",
+    )
+    axis.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.15),
+        fontsize="small",
+        markerscale=0.25,
+    )
 
 
 def plot_chain(axis, graph, plot):
@@ -58,32 +84,64 @@ def plot_chain(axis, graph, plot):
     marginal_path = [marginals[v].argmax() for v in graph.variables]
 
     # The full joint has K^N entries, so get log Z from chain message passing.
-    unary = [graph.factors[0].table] + [np.ones(graph.cardinalities[v])
-                                        for v in graph.variables[1:]]
+    unary = [graph.factors[0].table] + [
+        np.ones(graph.cardinalities[v]) for v in graph.variables[1:]
+    ]
     log_z = ChainMRF([f.table for f in graph.factors[1:]], unary).log_partition
 
     def log_prob(path):
         states = dict(zip(graph.variables, path))
-        return sum(np.log(f.table[tuple(states[v] for v in f.variables)])
-                   for f in graph.factors) - log_z
+        return (
+            sum(
+                np.log(f.table[tuple(states[v] for v in f.variables)])
+                for f in graph.factors
+            )
+            - log_z
+        )
 
-    axis.imshow(image.T, origin="lower", aspect="auto", cmap=plot["cmap"], vmin=0, vmax=1)
+    axis.imshow(
+        image.T, origin="lower", aspect="auto", cmap=plot["cmap"], vmin=0, vmax=1
+    )
     steps = np.arange(n)
-    axis.plot(steps, map_path, "s-", color=plot["map_color"], lw=2, ms=8,
-              label=f"Max-sum path, log p = {log_prob(map_path):.2f}")
-    axis.plot(steps, marginal_path, "o--", color=plot["marginal_color"], lw=1.5, ms=6,
-              label=f"Per-node maxima, log p = {log_prob(marginal_path):.2f}")
+    axis.plot(
+        steps,
+        map_path,
+        "s-",
+        color=plot["map_color"],
+        lw=2,
+        ms=8,
+        label=f"Max-sum path, log p = {log_prob(map_path):.2f}",
+    )
+    axis.plot(
+        steps,
+        marginal_path,
+        "o--",
+        color=plot["marginal_color"],
+        lw=1.5,
+        ms=6,
+        label=f"Per-node maxima, log p = {log_prob(marginal_path):.2f}",
+    )
     differ = sum(a != b for a, b in zip(map_path, marginal_path))
-    axis.set(xticks=steps, xticklabels=steps + 1, yticks=range(image.shape[1]),
-             xlabel="Node $n$", ylabel="State",
-             title=f"Chain of {n} nodes (background: marginals); {differ} nodes differ")
+    axis.set(
+        xticks=steps,
+        xticklabels=steps + 1,
+        yticks=range(image.shape[1]),
+        xlabel="Node $n$",
+        ylabel="State",
+        title=f"Chain of {n} nodes (background: marginals); {differ} nodes differ",
+    )
     axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), fontsize="small")
 
 
 def create_figure(table, graph, config):
     plot = config["plot"]
-    figure, (left, right) = plt.subplots(1, 2, figsize=plot["figure_size"], layout="constrained",
-                                         gridspec_kw={"width_ratios": [0.8, 1.6]})
+    figure, (left, right) = plt.subplots(
+        1,
+        2,
+        figsize=plot["figure_size"],
+        layout="constrained",
+        gridspec_kw={"width_ratios": [0.8, 1.6]},
+    )
     plot_table(left, table, plot)
     plot_chain(right, graph, plot)
     return figure

@@ -33,7 +33,9 @@ def test_joint_table_is_normalized_and_matches_joint_probability(fuel_network):
 def test_explaining_away_matches_book(fuel_network):
     assert fuel_network.query("F")[0] == pytest.approx(0.1)
     assert fuel_network.query("F", {"G": 0})[0] == pytest.approx(0.257, abs=1e-3)
-    assert fuel_network.query("F", {"G": 0, "B": 0})[0] == pytest.approx(0.111, abs=1e-3)
+    assert fuel_network.query("F", {"G": 0, "B": 0})[0] == pytest.approx(
+        0.111, abs=1e-3
+    )
 
 
 def test_query_orders_axes_like_targets(fuel_network):
@@ -55,16 +57,19 @@ def test_rejects_invalid_tables():
     with pytest.raises(ValueError, match="distribution"):
         DiscreteBayesianNetwork({"a": []}, {"a": 2}, {"a": [0.4, 0.4]})
     with pytest.raises(ValueError, match="shape"):
-        DiscreteBayesianNetwork({"b": ["a"]}, {"a": 2, "b": 2},
-                                {"a": [0.5, 0.5], "b": [0.5, 0.5]})
+        DiscreteBayesianNetwork(
+            {"b": ["a"]}, {"a": 2, "b": 2}, {"a": [0.5, 0.5], "b": [0.5, 0.5]}
+        )
 
 
 def test_linear_gaussian_recursion_matches_matrix_form():
-    network = LinearGaussianNetwork({
-        "x1": {"bias": 1.0, "variance": 0.5},
-        "x2": {"bias": -1.0, "variance": 0.3, "parents": {"x1": 0.8}},
-        "x3": {"bias": 0.5, "variance": 0.2, "parents": {"x1": -0.4, "x2": 1.2}},
-    })
+    network = LinearGaussianNetwork(
+        {
+            "x1": {"bias": 1.0, "variance": 0.5},
+            "x2": {"bias": -1.0, "variance": 0.3, "parents": {"x1": 0.8}},
+            "x3": {"bias": 0.5, "variance": 0.2, "parents": {"x1": -0.4, "x2": 1.2}},
+        }
+    )
     W = network.weight_matrix()
     A = np.linalg.inv(np.eye(3) - W)  # x = (I - W)^{-1} (b + noise)
     b = np.array([network.biases[n] for n in network.nodes])

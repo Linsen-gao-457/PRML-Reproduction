@@ -57,8 +57,17 @@ def test_d_separation_rejects_overlapping_sets(section_8_2_2_graph):
 def test_moralization_marries_parents_and_drops_directions():
     graph = DirectedAcyclicGraph({"x4": ["x1", "x2", "x3"]})
     moral = graph.moralize()
-    expected = {frozenset(p) for p in [("x1", "x4"), ("x2", "x4"), ("x3", "x4"),
-                                       ("x1", "x2"), ("x1", "x3"), ("x2", "x3")]}
+    expected = {
+        frozenset(p)
+        for p in [
+            ("x1", "x4"),
+            ("x2", "x4"),
+            ("x3", "x4"),
+            ("x1", "x2"),
+            ("x1", "x3"),
+            ("x2", "x3"),
+        ]
+    }
     assert {frozenset(e) for e in moral.edges} == expected
     assert {frozenset(e) for e in graph.married_pairs()} == {
         frozenset(p) for p in [("x1", "x2"), ("x1", "x3"), ("x2", "x3")]

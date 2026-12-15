@@ -30,14 +30,29 @@ def create_image(config):
     axis = figure.add_axes([0, 0, 1, 1])
     axis.set(xlim=(0, 1), ylim=(0, 1))
     axis.axis("off")
-    axis.add_patch(FancyBboxPatch(
-        (0.06, 0.07), 0.88, 0.86, boxstyle="round,pad=0,rounding_size=0.06",
-        fill=False, linewidth=config["box_line_width"], edgecolor="black",
-        mutation_aspect=width / height,
-    ))
+    axis.add_patch(
+        FancyBboxPatch(
+            (0.06, 0.07),
+            0.88,
+            0.86,
+            boxstyle="round,pad=0,rounding_size=0.06",
+            fill=False,
+            linewidth=config["box_line_width"],
+            edgecolor="black",
+            mutation_aspect=width / height,
+        )
+    )
     for text, y in zip(config["lines"], config["line_heights"]):
-        axis.text(0.5, y, text, ha="center", va="center", fontsize=config["font_size"],
-                  fontweight=config["text_weight"], fontstyle=config["text_style"])
+        axis.text(
+            0.5,
+            y,
+            text,
+            ha="center",
+            va="center",
+            fontsize=config["font_size"],
+            fontweight=config["text_weight"],
+            fontstyle=config["text_style"],
+        )
     figure.canvas.draw()
     pixels = np.asarray(figure.canvas.buffer_rgba())[..., 0]
     plt.close(figure)
@@ -70,8 +85,9 @@ def create_figure(panels, p_plus, config):
         axis.imshow(image, cmap=cmap, vmin=-1, vmax=1, interpolation="nearest")
         axis.set_title(title)
 
-    marginal = axes[1, 2].imshow(p_plus, cmap=plot["marginal_cmap"], vmin=0, vmax=1,
-                                 interpolation="nearest")
+    marginal = axes[1, 2].imshow(
+        p_plus, cmap=plot["marginal_cmap"], vmin=0, vmax=1, interpolation="nearest"
+    )
     axes[1, 2].set_title("Loopy BP marginal $p(x_i = +1 \\mid \\mathbf{y})$")
     figure.colorbar(marginal, ax=axes[1, 2], shrink=0.8)
     for axis in axes.ravel():

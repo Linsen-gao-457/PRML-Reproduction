@@ -27,13 +27,21 @@ class LinearGaussianNetwork:
     """
 
     def __init__(self, nodes):
-        weights = {name: dict(spec.get("parents") or {}) for name, spec in nodes.items()}
-        self.graph = DirectedAcyclicGraph({name: list(w) for name, w in weights.items()})
+        weights = {
+            name: dict(spec.get("parents") or {}) for name, spec in nodes.items()
+        }
+        self.graph = DirectedAcyclicGraph(
+            {name: list(w) for name, w in weights.items()}
+        )
         self.nodes = self.graph.nodes
         undefined = set(self.nodes) - set(nodes)
         if undefined:
-            raise ValueError(f"Parents without a definition: {sorted(map(str, undefined))}.")
-        self.weights = {name: {p: float(w) for p, w in weights[name].items()} for name in self.nodes}
+            raise ValueError(
+                f"Parents without a definition: {sorted(map(str, undefined))}."
+            )
+        self.weights = {
+            name: {p: float(w) for p, w in weights[name].items()} for name in self.nodes
+        }
         self.biases = {name: float(nodes[name]["bias"]) for name in self.nodes}
         self.variances = {name: float(nodes[name]["variance"]) for name in self.nodes}
         if any(v <= 0 for v in self.variances.values()):
@@ -59,7 +67,9 @@ class LinearGaussianNetwork:
         cov = np.zeros((n, n))
         for j, node_j in enumerate(self.nodes):
             for i in range(j + 1):
-                value = sum(w * cov[i, index[k]] for k, w in self.weights[node_j].items())
+                value = sum(
+                    w * cov[i, index[k]] for k, w in self.weights[node_j].items()
+                )
                 if i == j:
                     value += self.variances[node_j]
                 cov[i, j] = cov[j, i] = value
@@ -85,7 +95,9 @@ class LinearGaussianNetwork:
         index = {node: i for i, node in enumerate(self.nodes)}
         samples = np.zeros((n_samples, len(self.nodes)))
         for node in self.nodes:
-            value = self.biases[node] + np.sqrt(self.variances[node]) * rng.standard_normal(n_samples)
+            value = self.biases[node] + np.sqrt(
+                self.variances[node]
+            ) * rng.standard_normal(n_samples)
             for parent, w in self.weights[node].items():
                 value += w * samples[:, index[parent]]
             samples[:, index[node]] = value

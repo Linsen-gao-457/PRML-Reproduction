@@ -1,0 +1,23 @@
+# Run `pre-commit install` once; the hooks then run on every `git commit`.
+# Run `pre-commit run --all-files` to check the whole repository.
+# Ruff's lint and format rules live in pyproject.toml under [tool.ruff].
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+        args: ["--maxkb=1000"]
+      - id: check-merge-conflict
+      - id: debug-statements
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    # Keep in sync with the ruff version in pyproject.toml [project.optional-dependencies].
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+        args: ["--fix"]
+      - id: ruff-format
