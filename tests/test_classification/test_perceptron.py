@@ -165,3 +165,19 @@ def test_rejects_invalid_initial_weight(figure_4_7_data):
             targets=targets,
             initial_weight=[0.0, np.inf],
         )
+
+
+def test_fit_intercept_learns_a_bias():
+    # Separable only with a bias: both classes lie on the same side of the origin.
+    features = np.array([[1.0], [2.0], [4.0], [5.0]])
+    targets = np.array([-1, -1, 1, 1])
+
+    model = PerceptronClassifier(fit_intercept=True).fit(
+        featrues=features,
+        targets=targets,
+    )
+
+    assert model.converged_
+    assert model.intercept_ != 0.0
+    scores = model.decision_function(features)
+    assert np.all(targets * scores > 0.0)

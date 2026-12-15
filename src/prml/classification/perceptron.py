@@ -141,7 +141,7 @@ class PerceptronClassifier:
         if not self.fit_intercept:
             return features
 
-        return np.column_stack(np.ones(features.shape[0]), features)
+        return np.column_stack((np.ones(features.shape[0]), features))
 
     def decision_function(self, features):
         """Return the signed score ``w^T phi(x)`` of every input.
